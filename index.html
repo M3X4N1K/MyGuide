@@ -19,11 +19,11 @@
     <style>
       /* --- ПАЛІТРА "ЕНЕРГІЯ + СТРУКТУРА" --- */
       :root {
-        --bg-base: #f8f9fa; /* Світлий, ледь помітний сірий (чистий аркуш) */
-        --text-main: #2b2d42; /* Глибокий графітовий (дорогий і не ріже очі) */
-        --accent: #e07a5f; /* Теплий теракотовий (Енергія) */
-        --bg-block: #f4f1de; /* Світлий беж (для правил та висновків) */
-        --border-thin: rgba(43, 45, 66, 0.15); /* Тонкі лінії креслень */
+        --bg-base: #f8f9fa;
+        --text-main: #2b2d42;
+        --accent: #e07a5f;
+        --bg-block: #f4f1de;
+        --border-thin: rgba(43, 45, 66, 0.15);
 
         /* Шрифти для ЕКРАНУ (Мобільний/ПК) */
         --fs-h1: 34px;
@@ -317,7 +317,7 @@
         flex-shrink: 0;
         filter: grayscale(15%);
         transition: all 0.3s;
-        background-color: #e5e7eb; /* Плейсхолдер, якщо фото немає */
+        background-color: #e5e7eb;
       }
 
       .recipe-content {
@@ -1168,10 +1168,9 @@
         const aiResult = document.getElementById("ai-result");
 
         // =========================================================================
-        // УВАГА! ВСТАВТЕ ВАШ КЛЮЧ МІЖ ЛАПКАМИ НИЖЧЕ, ЯКЩО БУДЕТЕ ЗАВАНТАЖУВАТИ НА САЙТ
-        // Наприклад: const apiKey = "AIzaSyВашКлюч123";
+        // УВАГА! ВСТАВТЕ ВАШ НОВИЙ КЛЮЧ МІЖ ЛАПКАМИ НИЖЧЕ.
         // =========================================================================
-        const apiKey = "AIzaSyBaBhRQA7QhdjQO5Q8I8vNhVn0dmfR3QM0";
+        const apiKey = "AIzaSyCQwvMrE5iO-RSU58NKxafCr-BqS_JOYB0";
 
         aiBtn.addEventListener("click", async () => {
           const ingredients = aiInput.value.trim();
@@ -1188,7 +1187,8 @@
           aiResult.style.display = "block";
           aiResult.innerHTML = "<em>Збираю інженерний рецепт...</em>";
 
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+          // ВИКОРИСТОВУЄМО СТАБІЛЬНУ ВЕРСІЮ МОДЕЛІ ДЛЯ ЗАБЕЗПЕЧЕННЯ ДОСТУПУ
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
           const payload = {
             contents: [
@@ -1206,7 +1206,7 @@
             },
           };
 
-          const fetchWithRetry = async (retries = 5, delay = 1000) => {
+          const fetchWithRetry = async (retries = 3, delay = 1000) => {
             for (let i = 0; i < retries; i++) {
               try {
                 const response = await fetch(url, {
@@ -1242,11 +1242,10 @@
             console.error("AI Error:", error);
             if (
               error.message.includes("401") ||
-              error.message.includes("403") ||
-              error.message.includes("400")
+              error.message.includes("403")
             ) {
               aiResult.innerHTML =
-                "⚠️ Помилка доступу. Будь ласка, переконайтеся, що ви вставили свій API-ключ у код (рядок 710: const apiKey = 'ВАШ_КЛЮЧ').";
+                "⚠️ Помилка доступу (401). Перевірте API-ключ та переконайтесь, що ваш GitHub репозиторій приватний.";
             } else {
               aiResult.innerHTML =
                 "⚠️ Виникла проблема із зв'язком. Спробуйте трішки пізніше.";
