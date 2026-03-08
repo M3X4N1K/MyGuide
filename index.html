@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Гайд: Проєкт «Повернення себе»</title>
+    <!-- Підключення строгих, сучасних шрифтів -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      /* --- ПАЛІТРА "ЕНЕРГІЯ + СТРУКТУРА" --- */
+      :root {
+        --bg-base: #f8f9fa; /* Світлий, ледь помітний сірий (чистий аркуш) */
+        --text-main: #2b2d42; /* Глибокий графітовий (дорогий і не ріже очі) */
+        --accent: #e07a5f; /* Теплий теракотовий (Енергія) */
+        --bg-block: #f4f1de; /* Світлий беж (для правил та висновків) */
+        --border-thin: rgba(43, 45, 66, 0.15); /* Тонкі лінії креслень */
+
+        /* Шрифти для ЕКРАНУ (Мобільний/ПК) */
+        --fs-h1: 34px;
+        --fs-h2: 18px;
+        --fs-h3: 15px;
+        --fs-p: 14px;
+        --fs-small: 12px;
+      }
+
+      /* ЗМІННІ ДЛЯ PDF/ДРУКУ (Зменшення для А4) */
+      @media print {
+        :root {
+          --fs-h1: 28px;
+          --fs-h2: 15px;
+          --fs-h3: 12px;
+          --fs-p: 10.5px;
+          --fs-small: 9px;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: #e5e5e5;
+        font-family: "Inter", sans-serif;
+        color: var(--text-main);
+        line-height: 1.5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      /* --- РОЗУМНА СТОРІНКА --- */
+      .page {
+        width: 100%;
+        max-width: 800px;
+        background-color: var(--bg-base);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+        padding: 25px;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        z-index: 1;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      /* СТРОГИЙ А4 ДЛЯ ДРУКУ */
+      @media print {
+        body {
+          background: none;
+          padding: 0;
+          display: block;
+        }
+        .page {
+          width: 210mm;
+          height: 297mm;
+          max-width: none;
+          margin: 0;
+          padding: 15mm;
+          border-radius: 0;
+          box-shadow: none;
+          page-break-after: always;
+        }
+        .page:last-child {
+          page-break-after: auto;
+        }
+        .editable-img:hover {
+          opacity: 1 !important;
+          outline: none !important;
+        }
+        .hint-text,
+        .no-print {
+          display: none !important;
+        }
+      }
+
+      /* --- ТИПОГРАФІКА --- */
+      h1,
+      h2,
+      h3 {
+        font-family: "Montserrat", sans-serif;
+        color: var(--text-main);
+        text-transform: uppercase;
+      }
+
+      h1 {
+        font-size: var(--fs-h1);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.5px;
+        margin-bottom: 5px;
+      }
+
+      h1 span {
+        color: var(--accent);
+      }
+
+      .subtitle {
+        font-size: var(--fs-h3);
+        font-weight: 600;
+        color: var(--accent);
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        font-size: var(--fs-h2);
+        font-weight: 800;
+        border-bottom: 1px solid var(--accent);
+        padding-bottom: 4px;
+        margin: 20px 0 12px 0;
+        display: inline-block;
+      }
+
+      h3 {
+        font-size: var(--fs-h3);
+        font-weight: 700;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      p {
+        font-size: var(--fs-p);
+        margin-bottom: 10px;
+        color: var(--text-main);
+      }
+
+      strong {
+        font-weight: 700;
+      }
+
+      /* --- СІТКА --- */
+      .header-section {
+        border-bottom: 2px solid var(--text-main);
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        flex-grow: 1;
+      }
+
+      @media (min-width: 768px) {
+        .main-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 30px;
+        }
+        .header-section {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: flex-end;
+        }
+      }
+
+      @media print {
+        .main-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 8mm;
+        }
+        .header-section {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: flex-end;
+          padding-bottom: 5mm;
+          margin-bottom: 5mm;
+        }
+      }
+
+      /* --- БЛОКОВА СИСТЕМА --- */
+      .callout-box {
+        background-color: var(--bg-block);
+        padding: 12px 15px;
+        border-left: 3px solid var(--accent);
+        margin-bottom: 15px;
+        border-radius: 0 4px 4px 0;
+      }
+
+      .callout-box p:last-child {
+        margin-bottom: 0;
+      }
+
+      .rules-list {
+        list-style: none;
+        margin-bottom: 15px;
+      }
+
+      .rules-list li {
+        font-size: var(--fs-p);
+        margin-bottom: 10px;
+        padding: 10px;
+        background: #ffffff;
+        border: 1px solid var(--border-thin);
+        border-radius: 4px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .rules-list i {
+        color: var(--accent);
+        font-size: 16px;
+        margin-top: 3px;
+      }
+
+      /* --- РАЦІОН --- */
+      .meal-item {
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px dashed var(--border-thin);
+      }
+      .meal-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+      .meal-time {
+        font-weight: 800;
+        font-family: "Montserrat", sans-serif;
+        color: var(--text-main);
+        font-size: var(--fs-p);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 4px;
+      }
+      .meal-time span {
+        font-weight: 600;
+        color: var(--accent);
+        font-family: "Inter", sans-serif;
+        font-size: var(--fs-small);
+      }
+      .meal-desc {
+        font-size: var(--fs-small);
+        color: var(--granite-light);
+        margin-bottom: 6px;
+        font-style: italic;
+      }
+      .meal-ingredients {
+        font-size: var(--fs-small);
+        padding-left: 10px;
+        border-left: 2px solid var(--accent);
+      }
+
+      /* --- КАРТКИ РЕЦЕПТІВ --- */
+      .recipe-card {
+        margin-bottom: 18px;
+        padding-bottom: 15px;
+        border-bottom: 1px dashed var(--border-thin);
+        page-break-inside: avoid;
+      }
+
+      .recipe-card:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .recipe-header {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 10px;
+        align-items: flex-start;
+      }
+
+      .recipe-img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 4px;
+        flex-shrink: 0;
+        filter: grayscale(15%);
+        transition: all 0.3s;
+        background-color: #e5e7eb; /* Плейсхолдер, якщо фото немає */
+      }
+
+      .recipe-content {
+        flex-grow: 1;
+      }
+
+      .stats-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: var(--fs-small);
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--text-main);
+      }
+
+      .stats-row i {
+        color: var(--accent);
+      }
+
+      .recipe-ingredients {
+        font-size: var(--fs-small);
+        padding: 6px 0;
+        margin-bottom: 6px;
+        border-top: 1px solid var(--border-thin);
+        border-bottom: 1px solid var(--border-thin);
+      }
+
+      /* --- ІНЖЕНЕРНІ ТАБЛИЦІ --- */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+        font-size: var(--fs-small);
+      }
+
+      .data-table th,
+      .data-table td {
+        border: 1px solid var(--border-thin);
+        padding: 4px 6px;
+        text-align: center;
+      }
+
+      .data-table th {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--text-main);
+        background-color: transparent;
+      }
+
+      .data-table td:first-child {
+        text-align: left;
+        font-weight: 600;
+      }
+
+      /* --- СЕКЦІЯ AI --- */
+      .ai-section {
+        background-color: var(--text-main);
+        color: #ffffff;
+        padding: 15px 20px;
+        border-radius: 4px;
+        margin-top: auto;
+        border-left: 4px solid var(--accent);
+      }
+
+      .ai-section h2,
+      .ai-section h3 {
+        color: var(--bg-base);
+        border-bottom: none;
+        margin-top: 0;
+      }
+
+      .ai-section h3 span {
+        color: var(--accent);
+      }
+
+      .ai-section p {
+        color: #e5e7eb;
+        font-size: var(--fs-small);
+      }
+
+      .editable-img:hover {
+        opacity: 0.8;
+        outline: 2px dashed var(--accent);
+        outline-offset: 2px;
+        cursor: pointer;
+      }
+
+      .hint-text {
+        text-align: center;
+        font-size: 14px;
+        color: var(--text-main);
+        background: var(--bg-block);
+        padding: 12px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        width: 100%;
+        max-width: 800px;
+        border-left: 3px solid var(--accent);
+      }
+
+      .author-photo {
+        width: 80px;
+        height: 80px;
+        border-radius: 4px;
+        object-fit: cover;
+        float: left;
+        margin: 0 15px 5px 0;
+        filter: grayscale(20%);
+        background-color: #e5e7eb;
+      }
+
+      .training-photo {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        filter: grayscale(15%);
+        background-color: #e5e7eb;
+      }
+
+      /* --- AI INTERACTIVE WIDGET --- */
+      .ai-widget {
+        background-color: var(--text-main);
+        color: #ffffff;
+        padding: 18px;
+        border-radius: 6px;
+        border-left: 4px solid var(--accent);
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .ai-widget h3 {
+        color: var(--bg-base);
+        border: none;
+        margin-top: 0;
+        margin-bottom: 8px;
+      }
+
+      .ai-widget p {
+        color: #e5e7eb;
+        font-size: var(--fs-small);
+        margin-bottom: 12px;
+      }
+
+      .ai-widget textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 4px;
+        border: 1px solid var(--border-thin);
+        font-family: inherit;
+        font-size: var(--fs-small);
+        margin-bottom: 10px;
+        resize: vertical;
+        background: #f8f9fa;
+        color: var(--text-main);
+      }
+
+      .ai-widget button {
+        background-color: var(--accent);
+        color: #ffffff;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        font-weight: 700;
+        font-family: "Montserrat", sans-serif;
+        font-size: var(--fs-small);
+        cursor: pointer;
+        width: 100%;
+        transition: opacity 0.2s;
+        text-transform: uppercase;
+      }
+
+      .ai-widget button:hover {
+        opacity: 0.9;
+      }
+
+      .ai-widget button:disabled {
+        background-color: #6b7280;
+        cursor: not-allowed;
+      }
+
+      .ai-result {
+        margin-top: 15px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 4px;
+        font-size: var(--fs-small);
+        display: none;
+        border-left: 2px solid var(--accent);
+      }
+
+      .ai-result strong {
+        color: var(--accent);
+      }
+
+      @media print {
+        .training-photo {
+          height: 160px;
+          margin-bottom: 10px;
+        }
+        .recipe-img {
+          width: 75px;
+          height: 75px;
+        }
+        .recipe-card {
+          margin-bottom: 12px;
+          padding-bottom: 10px;
+        }
+        .ai-section {
+          padding: 12px 15px;
+        }
+        .callout-box {
+          padding: 10px;
+          margin-bottom: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hint-text no-print">
+      <strong>💡 Як запустити сайт на Netlify:</strong> Покладіть цей файл
+      `index.html` та всі ваші фотографії (з назвами mari.jpg, sport.jpg,
+      recipe1.jpg тощо) у папку "MyGuide". Завантажте папку на Netlify Drop.
+    </div>
+
+    <!-- СТОРІНКА 1: ВСТУП ТА ПРАВИЛА -->
+    <div class="page" id="page1">
+      <div class="header-section">
+        <div>
+          <h1>Проєкт <span>«Повернення себе»</span></h1>
+          <div class="subtitle">
+            Як мамі в декреті знайти ресурс, силу та нове тіло
+          </div>
+        </div>
+        <div
+          style="
+            text-align: right;
+            font-size: var(--fs-small);
+            font-family: &quot;Montserrat&quot;, sans-serif;
+          "
+        >
+          <strong>АВТОР:</strong> МАРІ<br />
+          <strong>ККД:</strong> МАКСИМАЛЬНИЙ
+        </div>
+      </div>
+
+      <div class="main-grid">
+        <!-- ЛІВА КОЛОНКА -->
+        <div>
+          <div class="callout-box">
+            <img
+              src="mari.jpg"
+              alt="Марі"
+              class="author-photo editable-img"
+              onerror="
+                this.src =
+                  'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'><rect width=\'80\' height=\'80\' fill=\'%23E5E7EB\'/></svg>'
+              "
+            />
+            <p>
+              <strong>Привіт! Я — Марі.</strong> Інженер-проєктувальник, мама
+              3-річного Артема і людина, яка вічно балансує між двома роботами
+              та макетами до 3-ї ночі.
+            </p>
+            <div style="clear: both"></div>
+            <p style="margin-top: 10px">
+              Сьогодні я впевнено кажу: цей гайд — не про те, як "схуднути до
+              літа". Це мій особистий Проєкт Повернення Себе.
+            </p>
+          </div>
+
+          <h3>
+            <i
+              class="fa-solid fa-triangle-exclamation"
+              style="color: var(--accent)"
+            ></i>
+            Критична помилка системи (7 років тому)
+          </h3>
+          <p>
+            Сім років тому я була в ідеальній формі. А потім — декрет, безсонні
+            ночі, побут, дві роботи... і я почала розсипатися. Коли Артемчику
+            було 5 місяців, я намагалася повернути ту "ідеальну" себе. Я
+            вимагала від свого виснаженого тіла олімпійських результатів.
+          </p>
+          <p>
+            <strong>Головна помилка:</strong> я хотіла все і одразу. Система
+            видавала помилку. Неможливо вимагати від себе 100% віддачі у спорті,
+            коли твій ресурс на нулі. Я мучила себе нереальними очікуваннями.
+          </p>
+
+          <h3>
+            <i
+              class="fa-solid fa-rotate-right"
+              style="color: var(--accent)"
+            ></i>
+            Перезапуск та Калібрування
+          </h3>
+          <p>
+            Цього разу я підійшла до проблеми як інженер. Щоб машина їхала, їй
+            потрібне паливо, а не батіг. Я почала не з жорсткого челенджу, а з
+            малесеньких кроків.
+          </p>
+          <ul
+            style="
+              padding-left: 20px;
+              font-size: var(--fs-p);
+              margin-bottom: 10px;
+            "
+          >
+            <li><strong>💧 Гідратація:</strong> привчилася пити норму води.</li>
+            <li><strong>💊 Підтримка:</strong> вітаміни (після аналізів!).</li>
+            <li><strong>🚶‍♀️ Рух:</strong> почала більше гуляти з графіком.</li>
+          </ul>
+        </div>
+
+        <!-- ПРАВА КОЛОНКА -->
+        <div>
+          <img
+            src="sport.jpg"
+            alt="Спорт"
+            class="training-photo editable-img"
+            onerror="
+              this.src =
+                'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'220\'><rect width=\'800\' height=\'220\' fill=\'%23E5E7EB\'/></svg>'
+            "
+          />
+
+          <div
+            class="callout-box"
+            style="
+              background: transparent;
+              border: 1px solid var(--border-thin);
+            "
+          >
+            <p>
+              Це було не про кілограми, а про енергію. Паливо, щоб вивозити
+              дедлайни до 3-ї ночі. Щойно я дала тілу нормальний ресурс —
+              <strong
+                >мінус на вагах став просто логічним побічним ефектом.</strong
+              >
+            </p>
+          </div>
+
+          <h2>📌 3 Правила Оптимізації</h2>
+          <ul class="rules-list">
+            <li>
+              <i class="fa-solid fa-map-pin"></i>
+              <div>
+                <strong>Локація — фігня.</strong> Твій зал — це метр вільного
+                місця в коридорі або на кухні. Розстелила килимок, поки дитина
+                спить, і бомбанула.
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-stopwatch"></i>
+              <div>
+                <strong>Принцип 10 хвилин.</strong> Мала дія краща за велику
+                бездіяльність. 10 хвилин будують звичку, яка в рази сильніша за
+                мотивацію.
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-code-branch"></i>
+              <div>
+                <strong>Адаптація, а не заборона.</strong> Я не викидаю улюблену
+                їжу і не харчуюся святим духом. Я просто «перезбираю» рецепти
+                під свій ККД.
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- СТОРІНКА 2: РАЦІОН ТА ПЕРШІ РЕЦЕПТИ -->
+    <div class="page" id="page2">
+      <div class="main-grid">
+        <!-- ЛІВА КОЛОНКА (Раціон) -->
+        <div>
+          <h2>🍱 РЕАЛЬНИЙ РАЦІОН: Один день</h2>
+          <p
+            style="
+              font-style: italic;
+              font-size: var(--fs-small);
+              margin-bottom: 15px;
+            "
+          >
+            Дівчата, я не готую годинами. Ось як виглядає мій фактичний
+            конструктор харчування, коли треба працювати і поєднувати це з
+            дитиною.
+          </p>
+
+          <div class="callout-box" style="padding: 15px; margin-bottom: 20px">
+            <div class="meal-item">
+              <div class="meal-time">🌅 Сніданок <span>450 ккал</span></div>
+              <div class="meal-desc">
+                Мій улюблений «Гарячий Лаваш-Рол». База, яка не підводить.
+              </div>
+              <div class="meal-ingredients">
+                Лаваш (50 г) + 2 яйця (скрамбл) + Сир 45% (40 г). Огірок/салат
+                всередину. Кава з молоком 2.5% (200 мл) та 2 квадратики чорного
+                шоколаду (15 г).
+              </div>
+            </div>
+
+            <div class="meal-item">
+              <div class="meal-time">🍲 Обід <span>450 ккал</span></div>
+              <div class="meal-desc">
+                «Силова установка: Курка та Рис». Максимальне відновлення.
+              </div>
+              <div class="meal-ingredients">
+                Рис варений (180 г) + Куряче філе (150 г, кубиками). Заморожені
+                овочі (150 г, протушкуй з куркою). Сир 45% (10 г) — натри
+                зверху.
+              </div>
+            </div>
+
+            <div class="meal-item">
+              <div class="meal-time">🍏 Полуденок <span>200 ккал</span></div>
+              <div class="meal-desc">
+                «Банановий паливний блок». Швидко підзарядити мозок.
+              </div>
+              <div class="meal-ingredients">
+                Банан (1 шт.) + грецький йогурт 1.6% (150 г). Можна випити або
+                порізати туди банан.
+              </div>
+            </div>
+
+            <div class="meal-item">
+              <div class="meal-time">🌙 Вечеря <span>300 ккал</span></div>
+              <div class="meal-desc">
+                «Білкове відновлення». Готуємо систему до сну.
+              </div>
+              <div class="meal-ingredients">
+                Сир (творог) 5% (200 г) + грецький йогурт 1.6% (50 г).
+                Ківі/Яблуко (1 шт.). Згущене молоко (10 г) — суто для
+                «легального дофаміну».
+              </div>
+            </div>
+          </div>
+
+          <span
+            style="
+              font-family: &quot;Montserrat&quot;;
+              font-weight: 700;
+              font-size: var(--fs-small);
+            "
+            >📊 Підсумковий звіт системи:</span
+          >
+          <table class="data-table">
+            <tr>
+              <th>Показник</th>
+              <th>Значення</th>
+              <th>Ефект</th>
+            </tr>
+            <tr>
+              <td>Калорії</td>
+              <td>~1400 ккал</td>
+              <td>Оптимальна база</td>
+            </tr>
+            <tr>
+              <td>Білки</td>
+              <td>~105 г</td>
+              <td>Ідеально для відновлення</td>
+            </tr>
+            <tr>
+              <td>Жири</td>
+              <td>~50 г</td>
+              <td>Норми дотримано</td>
+            </tr>
+            <tr>
+              <td>Вуглеводи</td>
+              <td>~135 г</td>
+              <td>Енергія на весь день</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- ПРАВА КОЛОНКА (Рецепти 1-3) -->
+        <div>
+          <h2>🍽️ Базові Рецепти</h2>
+
+          <div class="recipe-card">
+            <h3>РЕЦЕПТ 1: Конверт «Нічна зміна»</h3>
+            <p>Порятунок під час роботи до світанку. Мінімум посуду.</p>
+            <div class="recipe-header">
+              <img
+                src="recipe1.jpg"
+                alt="Конверт"
+                class="recipe-img editable-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'><rect width=\'80\' height=\'80\' fill=\'%23E5E7EB\'/></svg>'
+                "
+              />
+              <div class="recipe-content">
+                <div class="stats-row">
+                  <span><i class="fa-solid fa-stopwatch"></i> 5 хв</span>
+                  <span><i class="fa-solid fa-fire"></i> 175 ккал</span>
+                  <span
+                    ><i class="fa-solid fa-cog"></i> Б:11.2 | Ж:9.8 |
+                    В:12.5</span
+                  >
+                </div>
+                <div class="recipe-ingredients">
+                  <strong>База:</strong> 1 тонкий лаваш (~40 г), 2 яйця, сир (30
+                  г), зелень.
+                </div>
+                <p>
+                  Бовтаємо яйця, виливаємо, одразу кладемо лаваш. Як схопиться —
+                  перевертаємо, додаємо сир, складаємо навпіл і смажимо до
+                  хрускоту.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="recipe-card">
+            <h3>РЕЦЕПТ 2: Млинці «Гідравліка»</h3>
+            <p>100 мл окропу роблять тісто еластичним без купи олії.</p>
+            <div class="recipe-header">
+              <img
+                src="recipe2.jpg"
+                alt="Млинці"
+                class="recipe-img editable-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'><rect width=\'80\' height=\'80\' fill=\'%23E5E7EB\'/></svg>'
+                "
+              />
+              <div class="recipe-content">
+                <div class="stats-row">
+                  <span><i class="fa-solid fa-fire"></i> 165 ккал</span>
+                  <span
+                    ><i class="fa-solid fa-cog"></i> Б:6.5 | Ж:6.5 |
+                    В:20.0</span
+                  >
+                </div>
+                <div class="recipe-ingredients">
+                  <strong>База:</strong> 2 яйця, 200 мл молока 2.5%, 100 мл
+                  окропу, 100 г борошна, 1 ст.л. олії.
+                </div>
+                <p>
+                  Збиваємо яйця, молоко, борошно. Вливаємо окріп, постійно
+                  калатаючи. Тісто «заварюється». Даємо постояти 10 хв, смажимо
+                  на сухій сковорідці.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="recipe-card" style="border-bottom: none">
+            <h3>РЕЦЕПТ 3: М’ясні «млинці»</h3>
+            <p>Коли хочеться м'яса, але немає часу ліпити котлети.</p>
+            <div class="recipe-header">
+              <img
+                src="recipe3.jpg"
+                alt="М'ясо"
+                class="recipe-img editable-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'><rect width=\'80\' height=\'80\' fill=\'%23E5E7EB\'/></svg>'
+                "
+              />
+              <div class="recipe-content">
+                <div class="stats-row">
+                  <span><i class="fa-solid fa-fire"></i> 165 ккал</span>
+                  <span
+                    ><i class="fa-solid fa-cog"></i> Б:18.2 | Ж:9.1 |
+                    В:4.5</span
+                  >
+                </div>
+                <div class="recipe-ingredients">
+                  <strong>База:</strong> 500г кур. фаршу, 200г свин., 1 яйце,
+                  100г твердого сиру, 100г грецького йогурту 1.6%, 40г борошна,
+                  спеції.
+                </div>
+                <p>
+                  Змішати фарш. Розкласти на деко з пергаментом у вигляді
+                  плоских млинців. Зверху розмастити йогурт, потім твердий сир
+                  натертий і всі млинці скаласти в двоє, попередньо розрізавши
+                  пергамент. Змастити зверху жовтком та посипати панірувальні
+                  сухарі. Запікати 30 хв при 180°C.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- СТОРІНКА 3: ДЕСЕРТИ ТА AI -->
+    <div class="page" id="page3">
+      <div class="main-grid">
+        <!-- ЛІВА КОЛОНКА (Рецепти 4-6) -->
+        <div>
+          <h2>🍰 Технологічні Десерти</h2>
+
+          <div class="recipe-card">
+            <h3>РЕЦЕПТ 4: Швидкі вафлі</h3>
+            <p>Готуються швидше, ніж заварюється чай.</p>
+            <div class="recipe-header">
+              <img
+                src="recipe4.jpg"
+                alt="Вафлі"
+                class="recipe-img editable-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'><rect width=\'80\' height=\'80\' fill=\'%23E5E7EB\'/></svg>'
+                "
+              />
+              <div class="recipe-content">
+                <div class="stats-row">
+                  <span><i class="fa-solid fa-stopwatch"></i> 5 хв</span>
+                  <span><i class="fa-solid fa-fire"></i> ~125 ккал / шт</span>
+                </div>
+                <div class="recipe-ingredients">
+                  <strong>База:</strong> 150г борошна, 250 мл молока 2.5%, 1
+                  яйце+1 білок, 20г масла, цукор 15г, розпушувач.
+                </div>
+                <p>
+                  Все змішати вінчиком до стану густої сметани ➔ викласти у
+                  розігріту вафельницю ➔ випікати 3-5 хв.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="recipe-card">
+            <h3>РЕЦЕПТ 5: ПП-Наполеон</h3>
+            <p>Рятунок, коли вимкнули світло (на сковорідці).</p>
+            <div class="recipe-header">
+              <img
+                src="recipe5.jpg"
+                alt="Наполеон"
+                class="recipe-img editable-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'><rect width=\'80\' height=\'80\' fill=\'%23E5E7EB\'/></svg>'
+                "
+              />
+              <div class="recipe-content">
+                <div class="stats-row">
+                  <span><i class="fa-solid fa-fire"></i> 329 ккал</span>
+                  <span
+                    ><i class="fa-solid fa-cog"></i> Б:16.0 | Ж:11.0 |
+                    В:40.0</span
+                  >
+                </div>
+                <div class="recipe-ingredients">
+                  <strong>База:</strong> Лаваш (30г), молоко 2.5% (250 мл), 1
+                  яйце, 15г крохмалю, підсолоджувач.
+                </div>
+                <p>
+                  Підсушити шматочки лаваша на сковорідці. Зварити крем (молоко,
+                  яйце, крохмаль на вогні до загустіння). Перемастити лаваш
+                  кремом.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="recipe-card" style="border-bottom: none">
+            <h3>РЕЦЕПТ 6: Фітнес-паштет</h3>
+            <div class="recipe-header">
+              <img
+                src="recipe6.jpg"
+                alt="Паштет"
+                class="recipe-img editable-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'><rect width=\'80\' height=\'80\' fill=\'%23E5E7EB\'/></svg>'
+                "
+              />
+              <div class="recipe-content">
+                <div class="stats-row">
+                  <span><i class="fa-solid fa-fire"></i> 160 ккал</span>
+                  <span
+                    ><i class="fa-solid fa-cog"></i> Б:16.0 | Ж:9.0 |
+                    В:3.0</span
+                  >
+                </div>
+                <div class="recipe-ingredients">
+                  <strong>База:</strong> 1кг кур. печінки, 2 моркви, 2 цибулі,
+                  100г масла 82%, мускатний горіх.
+                </div>
+                <p>
+                  Протушкувати овочі та печінку з приправою мускатний горіх (~12
+                  хв!). Пробити блендером з юшкою та маслом до крему. В
+                  холодильник.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ПРАВА КОЛОНКА (Рецепт 7 та AI) -->
+        <div style="display: flex; flex-direction: column">
+          <div class="recipe-card" style="margin-top: 0; padding-top: 53px">
+            <h3>РЕЦЕПТ 7: Шоколадний Брауні</h3>
+            <div class="recipe-header">
+              <img
+                src="recipe7.jpg"
+                alt="Брауні"
+                class="recipe-img editable-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'><rect width=\'80\' height=\'80\' fill=\'%23E5E7EB\'/></svg>'
+                "
+              />
+              <div class="recipe-content">
+                <div class="stats-row">
+                  <span><i class="fa-solid fa-fire"></i> 210 ккал</span>
+                  <span
+                    ><i class="fa-solid fa-cog"></i> Б:7.0 | Ж:9.5 |
+                    В:23.0</span
+                  >
+                </div>
+                <div class="recipe-ingredients">
+                  <strong>База:</strong> 1 банан, 2 яйця, 50г чорного шоколаду
+                  (80%), какао, борошно, розпушувач.
+                </div>
+                <p>
+                  Збити банан з яйцями. Влити розтоплений шоколад, додати сухі
+                  інгредієнти. Випікати 20-25 хв при 180°C.
+                </p>
+                <div
+                  class="callout-box"
+                  style="
+                    margin-top: 5px;
+                    margin-bottom: 0;
+                    padding: 6px 10px;
+                    font-size: var(--fs-small);
+                  "
+                >
+                  <strong>⚠️ Нюанс:</strong> Всередині має залишитися вологим!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ІНТЕРАКТИВНИЙ БЛОК AI (Схований при друці) -->
+          <div class="ai-widget no-print">
+            <h3>✨ AI-Нутриціолог Марі</h3>
+            <p>
+              Що залишилося в холодильнику? Напишіть 2-3 продукти, і я швидко
+              зберу з них ідеальну інженерну вечерю чи сніданок із розрахунком
+              КБЖУ.
+            </p>
+            <textarea
+              id="ai-input"
+              rows="2"
+              placeholder="Наприклад: два яйця, зів'ялий буряк, трохи сиру..."
+            ></textarea>
+            <button id="ai-btn">Зібрати рецепт ✨</button>
+            <div id="ai-result" class="ai-result"></div>
+          </div>
+
+          <div class="ai-section">
+            <h3>Мій головний помічник <span>⚙️</span></h3>
+            <h2 style="font-size: var(--fs-h3); margin-bottom: 8px">
+              Персональний AI-Нутриціолог
+            </h2>
+
+            <p>
+              Дівчата, я б не витягла цей темп сама. Як інженер, я просто
+              делегувала найнудніше — розрахунки.
+            </p>
+            <p style="margin-top: 10px">
+              Я створила та «навчила» під себе унікального цифрового асистента:
+            </p>
+
+            <ul>
+              <li>Він знає мій графік, мій холодильник та мої дедлайни.</li>
+              <li>
+                Він рахує КБЖУ за секунду, поки я хутко мию Артемчику руки або
+                відправляю макети клієнтам.
+              </li>
+            </ul>
+
+            <p style="margin-top: 15px; font-style: italic; color: #d1d5db">
+              Це мій закритий проєкт, який допомагає мені повертати себе, не
+              витрачаючи час на рутину. Можливо, зовсім скоро я познайомлю з ним
+              і вас 😉 А поки можете спробувати міні версію вище.
+            </p>
+
+            <div
+              style="
+                margin-top: 15px;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255, 255, 255, 0.2);
+                text-align: center;
+              "
+            >
+              <p style="font-size: var(--fs-small); margin-bottom: 8px">
+                Пам'ятайте: вам не потрібне ідеальне життя, щоб мати енергію та
+                класне тіло. Вам потрібна просто працююча система.
+              </p>
+              <p
+                style="
+                  font-weight: 700;
+                  margin-bottom: 0;
+                  font-size: var(--fs-h3);
+                "
+              >
+                З любов'ю, ваша Марі ❤️
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ІНТЕГРАЦІЯ З ФОТО (Завантаження кліком)
+      document.addEventListener("DOMContentLoaded", () => {
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = "image/*";
+        fileInput.style.display = "none";
+        document.body.appendChild(fileInput);
+
+        let currentImg = null;
+
+        document.querySelectorAll(".editable-img").forEach((img) => {
+          img.addEventListener("click", (e) => {
+            currentImg = e.target;
+            fileInput.click();
+          });
+        });
+
+        fileInput.addEventListener("change", (e) => {
+          if (e.target.files && e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+              currentImg.src = event.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+          }
+        });
+
+        // ІНТЕГРАЦІЯ GEMINI API (AI-Нутриціолог)
+        const aiBtn = document.getElementById("ai-btn");
+        const aiInput = document.getElementById("ai-input");
+        const aiResult = document.getElementById("ai-result");
+
+        // =========================================================================
+        // УВАГА! ВСТАВТЕ ВАШ КЛЮЧ МІЖ ЛАПКАМИ НИЖЧЕ, ЯКЩО БУДЕТЕ ЗАВАНТАЖУВАТИ НА САЙТ
+        // Наприклад: const apiKey = "AIzaSyВашКлюч123";
+        // =========================================================================
+        const apiKey = "AIzaSyBaBhRQA7QhdjQO5Q8I8vNhVn0dmfR3QM0";
+
+        aiBtn.addEventListener("click", async () => {
+          const ingredients = aiInput.value.trim();
+
+          if (!ingredients) {
+            aiResult.style.display = "block";
+            aiResult.innerHTML =
+              "⚠️ Будь ласка, напишіть, що у вас є в холодильнику.";
+            return;
+          }
+
+          aiBtn.disabled = true;
+          aiBtn.innerHTML = "Аналізую систему... ⏳";
+          aiResult.style.display = "block";
+          aiResult.innerHTML = "<em>Збираю інженерний рецепт...</em>";
+
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+          const payload = {
+            contents: [
+              {
+                role: "user",
+                parts: [{ text: `У мене є: ${ingredients}. Що приготувати?` }],
+              },
+            ],
+            systemInstruction: {
+              parts: [
+                {
+                  text: "Ти — персональний AI-нутриціолог Марі. Твоя мета: створювати швидкі (до 15 хв), корисні рецепти з того, що є у користувача в холодильнику. Стиль: інженерний, мінімалістичний, дружній. Обов'язково вказуй приблизні калорії та БЖУ на 100г. Відповідай коротко (до 150 слів). Використовуй HTML теги <strong> для виділення, <br> для нових рядків.",
+                },
+              ],
+            },
+          };
+
+          const fetchWithRetry = async (retries = 5, delay = 1000) => {
+            for (let i = 0; i < retries; i++) {
+              try {
+                const response = await fetch(url, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(payload),
+                });
+
+                if (!response.ok) {
+                  throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return await response.json();
+              } catch (e) {
+                if (
+                  e.message.includes("status: 400") ||
+                  e.message.includes("status: 401") ||
+                  e.message.includes("status: 403")
+                ) {
+                  throw e;
+                }
+                if (i === retries - 1) throw e;
+                await new Promise((res) => setTimeout(res, delay));
+                delay *= 2;
+              }
+            }
+          };
+
+          try {
+            const result = await fetchWithRetry();
+            const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+            aiResult.innerHTML = text || "⚠️ Помилка генерації рецепту.";
+          } catch (error) {
+            console.error("AI Error:", error);
+            if (
+              error.message.includes("401") ||
+              error.message.includes("403") ||
+              error.message.includes("400")
+            ) {
+              aiResult.innerHTML =
+                "⚠️ Помилка доступу. Будь ласка, переконайтеся, що ви вставили свій API-ключ у код (рядок 710: const apiKey = 'ВАШ_КЛЮЧ').";
+            } else {
+              aiResult.innerHTML =
+                "⚠️ Виникла проблема із зв'язком. Спробуйте трішки пізніше.";
+            }
+          } finally {
+            aiBtn.disabled = false;
+            aiBtn.innerHTML = "Зібрати рецепт ✨";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
